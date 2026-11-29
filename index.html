@@ -2,61 +2,87 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Para a Lara ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(135deg,#ffdde1,#ee9ca7);font-family:Georgia,serif;overflow:hidden}
-  .book{position:relative;width:min(42vw,300px);height:min(59vw,420px);
-    perspective:1600px;transition:transform .8s}
-  .book.open{transform:translateX(50%)}
-  .page{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;
-    transition:transform 1s ease;cursor:pointer}
-  .page.flipped{transform:rotateY(-180deg)}
-  .front,.back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-    box-sizing:border-box;padding:8%;display:flex;flex-direction:column;justify-content:center;
-    align-items:center;text-align:center;background:#fffaf0;color:#5a2a3a;
-    border-radius:0 8px 8px 0;box-shadow:inset 6px 0 12px rgba(0,0,0,.08),0 6px 20px rgba(0,0,0,.2);
-    font-size:clamp(12px,2.2vw,18px);line-height:1.5}
-  .back{transform:rotateY(180deg);border-radius:8px 0 0 8px}
-  .cover{background:#b0124a;color:#fff}
-  .cover h1{font-size:clamp(20px,4vw,34px);margin:0 0 10px}
-  .heart{font-size:clamp(28px,6vw,50px)}
-  .hint{position:fixed;bottom:20px;width:100%;text-align:center;color:#7a2440;font-size:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#5a0f2e,#1e0410 75%);font-family:'Cormorant Garamond',Georgia,serif}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:0}
+.hearts span{position:absolute;bottom:-40px;color:#ff7aa2;opacity:.5;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.stage{position:fixed;inset:2.5vh 2.5vw 7vh;perspective:2500px;z-index:1}
+.page{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.65,.05,.35,1)}
+.page.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px 16px 16px 4px;overflow:hidden;
+ background:linear-gradient(90deg,#e9dcc6 0,#fbf5ea 4%,#fffaf2 50%,#f7eedf 100%);
+ box-shadow:inset 18px 0 30px -18px rgba(90,40,20,.45),0 20px 50px rgba(0,0,0,.55);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 7vw;color:#5b1a32}
+.face::before{content:"";position:absolute;inset:14px;border:1.5px solid #d4a85a;border-radius:10px;pointer-events:none}
+.face::after{content:"❦";position:absolute;bottom:22px;color:#c9954a;font-size:22px}
+.back{transform:rotateY(180deg)}
+.cover{background:linear-gradient(135deg,#8e0f3c,#5a0826);color:#ffe9c7}
+.cover::before{border-color:#e8c27a;border-width:2px}
+.cover::after{color:#e8c27a}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(56px,13vw,140px);line-height:1;color:#ffd99a;text-shadow:0 4px 18px rgba(0,0,0,.4)}
+h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(38px,8vw,80px);color:#9a1e4a;margin-bottom:2vh}
+p{font-size:clamp(19px,3.4vw,32px);line-height:1.55;max-width:900px;font-style:italic}
+.sub{font-size:clamp(16px,2.6vw,24px);letter-spacing:4px;text-transform:uppercase;font-style:normal;margin-top:2vh;opacity:.85}
+.big{font-size:clamp(70px,14vw,130px)}
+.photo{width:min(70vw,55vh);aspect-ratio:4/5;margin-bottom:3vh;background:#fff;padding:10px 10px 38px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:rotate(-2deg);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.empty{display:flex;align-items:center;justify-content:center;font-size:60px;color:#e8a0b5}
+.photo.empty img{display:none}
+.photo.r{transform:rotate(2deg)}
+.photo small{position:absolute;bottom:8px;left:0;right:0;font-family:'Great Vibes',cursive;font-size:24px;color:#7a2440}
+.nav{position:fixed;bottom:1.5vh;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:20px;z-index:2;color:#ffd6e2;font-size:16px}
+.nav button{background:rgba(255,255,255,.12);border:1px solid rgba(255,214,226,.4);color:#ffd6e2;border-radius:30px;padding:8px 20px;font-size:18px;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="book" id="book">
-  <div class="page">
-    <div class="front cover"><div class="heart">❤️</div><h1>Para a Lara</h1><p>Toque para abrir</p></div>
-    <div class="back"><p>Lara, desde o dia em que te conheci, tudo ficou mais bonito...</p></div>
-  </div>
-  <div class="page">
-    <div class="front"><p>Lembra do nosso primeiro encontro? Eu nunca vou esquecer.</p></div>
-    <div class="back"><p>Amo o seu sorriso, o seu jeito e até as suas manias.</p></div>
-  </div>
-  <div class="page">
-    <div class="front"><p>Obrigado por estar ao meu lado em todos os momentos.</p></div>
-    <div class="back"><div class="heart">💌</div><p>Quero viver muitas histórias com você.</p></div>
-  </div>
-  <div class="page">
-    <div class="front"><h2>Eu te amo, Lara ❤️</h2><p>Com todo o meu amor</p></div>
-    <div class="back cover"><div class="heart">💕</div><p>Fim... só deste livro 😉</p></div>
-  </div>
+<div class="hearts" id="hearts"></div>
+<div class="stage" id="stage">
+
+<div class="page"><div class="face front cover"><div class="big">❤️</div><h1>Lara</h1><p class="sub">o livro da nossa história</p><p style="margin-top:4vh;font-size:18px">toque para abrir</p></div>
+<div class="face back"><h2>Antes de tudo...</h2><p>Este livro foi feito com o coração, página por página, só para você. Cada palavra aqui é um pedacinho do que eu sinto e nem sempre consigo dizer.</p></div></div>
+
+<div class="page"><div class="face front"><div class="photo empty"><img src="fotos/foto1.jpg" onload="this.parentNode.classList.remove('empty')">♡<small>você</small></div><p>Existem pessoas que chegam e mudam tudo. Você chegou e mudou o meu mundo inteiro.</p></div>
+<div class="face back"><h2>O dia em que te conheci</h2><p>Eu não sabia, mas naquele dia a minha vida ganhou um novo capítulo. O mais bonito de todos.</p></div></div>
+
+<div class="page"><div class="face front"><div class="photo r empty"><img src="fotos/foto2.jpg" onload="this.parentNode.classList.remove('empty')">♡<small>esse sorriso</small></div><p>O seu sorriso é o meu lugar favorito no mundo.</p></div>
+<div class="face back"><h2>O que eu amo em você</h2><p>O jeito que você ri, o jeito que você me olha, o carinho nas pequenas coisas, e até as manias que só eu conheço.</p></div></div>
+
+<div class="page"><div class="face front"><div class="photo empty"><img src="fotos/foto3.jpg" onload="this.parentNode.classList.remove('empty')">♡<small>nós</small></div><p>Com você, até os dias comuns viram lembranças que eu quero guardar para sempre.</p></div>
+<div class="face back"><h2>Obrigado</h2><p>Por ser paz nos meus dias difíceis, alegria nos meus dias bons e amor em todos eles.</p></div></div>
+
+<div class="page"><div class="face front"><div class="photo r empty"><img src="fotos/foto4.jpg" onload="this.parentNode.classList.remove('empty')">♡<small>minha linda</small></div><p>Se eu pudesse escolher de novo, escolheria você. Em todas as vidas, em todos os mundos.</p></div>
+<div class="face back"><h2>O nosso futuro</h2><p>Quero viajar com você, rir com você, crescer com você e escrever muitas outras páginas ao seu lado.</p></div></div>
+
+<div class="page"><div class="face front"><div class="photo empty"><img src="fotos/foto5.jpg" onload="this.parentNode.classList.remove('empty')">♡<small>para sempre</small></div><p>Você é a minha pessoa favorita, a minha melhor escolha e a minha maior sorte.</p></div>
+<div class="face back"><h2>Uma promessa</h2><p>Prometo cuidar de você, te respeitar, te fazer sorrir e te amar um pouco mais a cada dia.</p></div></div>
+
+<div class="page"><div class="face front"><div class="big">💍</div><h2>Eu te amo, Lara</h2><p>Hoje, amanhã e em todos os dias que ainda vamos viver juntos.</p></div>
+<div class="face back cover"><div class="big">💕</div><h1 style="font-size:clamp(48px,10vw,100px)">Continua...</h1><p class="sub">porque a nossa história está só começando</p></div></div>
+
 </div>
-<div class="hint">Toque nas páginas para virar 📖</div>
+<div class="nav"><button id="prev">‹</button><span id="count"></span><button id="next">›</button></div>
 <script>
-  const book=document.getElementById('book');
-  const pages=[...document.querySelectorAll('.page')];
-  const n=pages.length;
-  pages.forEach((p,i)=>{
-    p.style.zIndex=n-i;
-    p.addEventListener('click',()=>{
-      if(!p.classList.contains('flipped')){p.classList.add('flipped');setTimeout(()=>p.style.zIndex=i+1,500);}
-      else{p.classList.remove('flipped');setTimeout(()=>p.style.zIndex=n-i,500);}
-      book.classList.toggle('open',pages.some(pg=>pg.classList.contains('flipped')));
-    });
-  });
+const pages=[...document.querySelectorAll('.page')],n=pages.length;let cur=0;
+pages.forEach((p,i)=>p.style.zIndex=n-i);
+function go(d){
+ if(d>0&&cur<n){const p=pages[cur];p.classList.add('flipped');const i=cur;setTimeout(()=>p.style.zIndex=i+1,600);cur++;}
+ else if(d<0&&cur>0){cur--;const p=pages[cur],i=cur;p.classList.remove('flipped');setTimeout(()=>p.style.zIndex=n-i,600);p.style.zIndex=n+5;}
+ document.getElementById('count').textContent=cur===0?'capa':(cur===n?'fim':cur+' / '+n);
+}
+document.getElementById('next').onclick=()=>go(1);
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('stage').onclick=e=>{go(e.clientX<innerWidth*0.3?-1:1)};
+let sx=0;addEventListener('touchstart',e=>sx=e.touches[0].clientX);
+addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){e.preventDefault();go(dx<0?1:-1)}});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+go(0);
+const h=document.getElementById('hearts');
+for(let i=0;i<18;i++){const s=document.createElement('span');s.textContent='❤';s.style.left=Math.random()*100+'%';s.style.fontSize=(10+Math.random()*22)+'px';s.style.animationDuration=(8+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';h.appendChild(s)}
 </script>
 </body>
 </html>
