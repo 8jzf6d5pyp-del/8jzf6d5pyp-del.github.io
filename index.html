@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para a Lara ❤️</title>
+<style>
+  body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);font-family:Georgia,serif;overflow:hidden}
+  .book{position:relative;width:min(42vw,300px);height:min(59vw,420px);
+    perspective:1600px;transition:transform .8s}
+  .book.open{transform:translateX(50%)}
+  .page{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;
+    transition:transform 1s ease;cursor:pointer}
+  .page.flipped{transform:rotateY(-180deg)}
+  .front,.back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    box-sizing:border-box;padding:8%;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;text-align:center;background:#fffaf0;color:#5a2a3a;
+    border-radius:0 8px 8px 0;box-shadow:inset 6px 0 12px rgba(0,0,0,.08),0 6px 20px rgba(0,0,0,.2);
+    font-size:clamp(12px,2.2vw,18px);line-height:1.5}
+  .back{transform:rotateY(180deg);border-radius:8px 0 0 8px}
+  .cover{background:#b0124a;color:#fff}
+  .cover h1{font-size:clamp(20px,4vw,34px);margin:0 0 10px}
+  .heart{font-size:clamp(28px,6vw,50px)}
+  .hint{position:fixed;bottom:20px;width:100%;text-align:center;color:#7a2440;font-size:14px}
+</style>
+</head>
+<body>
+<div class="book" id="book">
+  <div class="page">
+    <div class="front cover"><div class="heart">❤️</div><h1>Para a Lara</h1><p>Toque para abrir</p></div>
+    <div class="back"><p>Lara, desde o dia em que te conheci, tudo ficou mais bonito...</p></div>
+  </div>
+  <div class="page">
+    <div class="front"><p>Lembra do nosso primeiro encontro? Eu nunca vou esquecer.</p></div>
+    <div class="back"><p>Amo o seu sorriso, o seu jeito e até as suas manias.</p></div>
+  </div>
+  <div class="page">
+    <div class="front"><p>Obrigado por estar ao meu lado em todos os momentos.</p></div>
+    <div class="back"><div class="heart">💌</div><p>Quero viver muitas histórias com você.</p></div>
+  </div>
+  <div class="page">
+    <div class="front"><h2>Eu te amo, Lara ❤️</h2><p>Com todo o meu amor</p></div>
+    <div class="back cover"><div class="heart">💕</div><p>Fim... só deste livro 😉</p></div>
+  </div>
+</div>
+<div class="hint">Toque nas páginas para virar 📖</div>
+<script>
+  const book=document.getElementById('book');
+  const pages=[...document.querySelectorAll('.page')];
+  const n=pages.length;
+  pages.forEach((p,i)=>{
+    p.style.zIndex=n-i;
+    p.addEventListener('click',()=>{
+      if(!p.classList.contains('flipped')){p.classList.add('flipped');setTimeout(()=>p.style.zIndex=i+1,500);}
+      else{p.classList.remove('flipped');setTimeout(()=>p.style.zIndex=n-i,500);}
+      book.classList.toggle('open',pages.some(pg=>pg.classList.contains('flipped')));
+    });
+  });
+</script>
+</body>
+</html>
